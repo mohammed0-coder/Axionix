@@ -1,0 +1,1842 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axionix Technologies | International Software House</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="https://i.postimg.cc/m2Hb07kh/Axionix-4-removebg-preview.png" type="image/png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- تم إضافة خطوط Caveat (للإنجليزي) و Marhey (للعربي) لتبدو بخط اليد -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@600;700&family=Marhey:wght@500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS Variables & Design System --- */
+        :root {
+            /* Brand Colors */
+            --color-primary: #3B82F6;
+            --color-secondary: #A855F7;
+            --gradient-accent: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            --gradient-hover: linear-gradient(135deg, #2563EB, #9333EA);
+            
+            /* Typography */
+            --font-en: 'Inter', sans-serif;
+            --font-ar: 'Cairo', sans-serif;
+            
+            /* Spacing & Radii */
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+            --section-padding: 120px 5%;
+            
+            /* Transitions */
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Dark Theme (Default) */
+        html[data-theme="dark"] {
+            --bg-base: #0B0F19;
+            --bg-surface: #131A2B;
+            --bg-surface-hover: #1A233A;
+            --bg-glass: rgba(11, 15, 25, 0.75);
+            --text-main: #FFFFFF;
+            --text-muted: #94A3B8;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --shadow-elevation: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+            --hero-glow: radial-gradient(circle at 50% -20%, rgba(59, 130, 246, 0.15), rgba(168, 85, 247, 0.05), transparent 60%);
+            --input-bg: #0B0F19;
+        }
+
+        /* Light Theme */
+        html[data-theme="light"] {
+            --bg-base: #FFFFFF;
+            --bg-surface: #F8FAFC;
+            --bg-surface-hover: #F1F5F9;
+            --bg-glass: rgba(255, 255, 255, 0.85);
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --shadow-elevation: 0 20px 40px -10px rgba(0, 0, 0, 0.05);
+            --hero-glow: radial-gradient(circle at 50% -20%, rgba(59, 130, 246, 0.08), rgba(168, 85, 247, 0.03), transparent 60%);
+            --input-bg: #FFFFFF;
+        }
+
+        /* --- Global Reset & Base --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-en);
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color var(--transition-slow), color var(--transition-slow);
+        }
+
+        /* Arabic Font Overrides */
+        html[lang="ar"] body {
+            font-family: var(--font-ar);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            border: none;
+            outline: none;
+            background: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- Utility Classes --- */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .text-gradient {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+
+        /* كلاس جديد للكلمة بخط اليد والتدرج اللوني (من بنفسجي لأزرق) */
+        .handwritten-gradient {
+            font-family: 'Caveat', cursive;
+            background: linear-gradient(135deg, #A855F7, #3B82F6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+            font-size: 1.3em;
+            line-height: 0.8;
+            padding: 0 4px;
+            font-weight: 700;
+        }
+
+        /* تخصيص خط اليد للغة العربية */
+        html[lang="ar"] .handwritten-gradient {
+            font-family: 'Marhey', sans-serif;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.125rem;
+            margin-bottom: 4rem;
+            max-width: 600px;
+        }
+
+        /* Logical properties for LTR/RTL support */
+        .flex-row {
+            display: flex;
+            align-items: center;
+        }
+
+        .margin-start { margin-inline-start: auto; }
+        .gap-sm { gap: 1rem; }
+        .gap-md { gap: 2rem; }
+        .gap-lg { gap: 4rem; }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.875rem 1.75rem;
+            border-radius: var(--radius-full);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: #FFFFFF;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--gradient-hover);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-surface-hover);
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            color: var(--text-main);
+        }
+
+        .icon-btn:hover {
+            background: var(--bg-surface-hover);
+            color: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            transition: all var(--transition-slow);
+        }
+
+        .nav-container {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            font-size: 1.125rem;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            color: var(--text-main);
+        }
+
+        .brand-sub {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--text-main);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--gradient-accent);
+            transition: width var(--transition-fast);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .lang-toggle {
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color var(--transition-fast);
+            background: none;
+            border: none;
+            padding: 0.5rem;
+        }
+
+        .lang-toggle:hover {
+            color: var(--text-main);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu-btn span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-main);
+            transition: var(--transition-fast);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            padding: 180px 5% 100px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--hero-glow);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.125rem, 2vw, 1.25rem);
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-inline: auto;
+            line-height: 1.6;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-badges {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .trust-badge svg {
+            color: var(--color-primary);
+        }
+
+        /* --- Services Section --- */
+        .section {
+            padding: var(--section-padding);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 2.5rem 2rem;
+            transition: all var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gradient-accent);
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: var(--shadow-elevation);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(59, 130, 246, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--color-primary);
+        }
+
+        .service-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .service-desc {
+            color: var(--text-muted);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+
+        /* --- Work / Featured Section --- */
+        .work-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .work-visual {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-elevation);
+        }
+
+        .work-visual-inner {
+            width: 80%;
+            height: 70%;
+            background: var(--bg-base);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .mockup-header {
+            height: 24px;
+            background: var(--bg-surface-hover);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            gap: 5px;
+        }
+        .mockup-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border-color);
+        }
+
+        .work-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .work-label {
+            color: var(--color-primary);
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .work-highlights {
+            margin: 2rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-muted);
+        }
+
+        .highlight-icon {
+            color: var(--color-primary);
+            flex-shrink: 0;
+        }
+
+        /* --- About Section --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+        }
+
+        .about-text p {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .value-item h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .value-item p {
+            font-size: 0.9375rem;
+            color: var(--text-muted);
+        }
+
+        /* --- Contact Section --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 4rem;
+            box-shadow: var(--shadow-elevation);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .method-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .method-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .method-text h5 {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .method-text p {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            font-size: 1rem;
+            color: var(--text-main);
+            transition: all var(--transition-fast);
+        }
+
+        .form-control:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 5% 2rem;
+            background: var(--bg-surface);
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-brand .brand-sub {
+            margin-top: 0.5rem;
+            display: block;
+            text-transform: none;
+            letter-spacing: normal;
+            font-size: 0.9375rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* --- Floating WhatsApp --- */
+        .wa-float {
+            position: fixed;
+            bottom: 2rem;
+            z-index: 90;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            transition: transform var(--transition-fast);
+        }
+
+        .wa-float:hover {
+            transform: scale(1.1);
+        }
+
+        html[dir="ltr"] .wa-float { right: 2rem; }
+        html[dir="rtl"] .wa-float { left: 2rem; }
+
+        /* --- Modal --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-fast);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 3rem;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            transform: translateY(20px);
+            transition: transform var(--transition-slow);
+            box-shadow: var(--shadow-elevation);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(37, 211, 102, 0.1);
+            color: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-desc {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* --- Scroll Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .work-container, .about-grid, .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .contact-wrapper {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--bg-surface);
+                flex-direction: column;
+                padding: 2rem;
+                border-bottom: 1px solid var(--border-color);
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: clip-path var(--transition-slow);
+                gap: 1.5rem;
+            }
+
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+
+            .nav-actions {
+                margin-top: 1rem;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .mobile-menu-btn.active span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+            .mobile-menu-btn.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .mobile-menu-btn.active span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            :root {
+                --section-padding: 80px 5%;
+            }
+        }
+    
+        /* --- Polished UX Additions --- */
+        html { scroll-behavior: smooth; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; animation: none !important; }
+        }
+
+        body::before{
+            content:"";
+            position:fixed;
+            inset:0;
+            pointer-events:none;
+            background:
+                radial-gradient(1200px 600px at 50% -10%, rgba(59,130,246,.18), rgba(168,85,247,.06), transparent 60%),
+                radial-gradient(900px 500px at 10% 20%, rgba(59,130,246,.08), transparent 55%),
+                radial-gradient(900px 500px at 90% 30%, rgba(168,85,247,.06), transparent 55%),
+                linear-gradient(to bottom, rgba(0,0,0,.25), transparent 30%, transparent 70%, rgba(0,0,0,.25)),
+                linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+            background-size: auto, auto, auto, auto, 64px 64px, 64px 64px;
+            opacity: .55;
+            mix-blend-mode: overlay;
+            z-index: 0;
+        }
+        html[data-theme="light"] body::before{
+            background:
+                radial-gradient(1200px 600px at 50% -10%, rgba(59,130,246,.10), rgba(168,85,247,.05), transparent 60%),
+                radial-gradient(900px 500px at 10% 20%, rgba(59,130,246,.05), transparent 55%),
+                radial-gradient(900px 500px at 90% 30%, rgba(168,85,247,.04), transparent 55%),
+                linear-gradient(to bottom, rgba(0,0,0,.04), transparent 30%, transparent 70%, rgba(0,0,0,.04)),
+                linear-gradient(rgba(15,23,42,.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(15,23,42,.06) 1px, transparent 1px);
+            mix-blend-mode: normal;
+            opacity: .35;
+        }
+
+        :focus-visible{
+            outline: 2px solid rgba(59,130,246,.65);
+            outline-offset: 3px;
+            border-radius: 10px;
+        }
+
+        .navbar.scrolled{
+            box-shadow: 0 10px 30px rgba(0,0,0,.18);
+            border-bottom-color: rgba(255,255,255,0.10);
+        }
+        html[data-theme="light"] .navbar.scrolled{
+            box-shadow: 0 10px 30px rgba(0,0,0,.08);
+            border-bottom-color: rgba(0,0,0,0.10);
+        }
+
+        .nav-link.active{
+            color: var(--text-main);
+        }
+        .nav-link.active::after{ width: 100%; }
+
+        .hero-stats{
+            margin-top: 2.5rem;
+            display:grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+        @media (max-width: 768px){
+            .hero-stats{ grid-template-columns: 1fr; }
+        }
+        .stat-card{
+            background: rgba(255,255,255,.03);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.25rem 1.25rem;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            text-align: left;
+        }
+        html[dir="rtl"] .stat-card{ text-align: right; }
+        .stat-top{
+            display:flex;
+            align-items:center;
+            justify-content: space-between;
+            gap: .75rem;
+            margin-bottom: .4rem;
+        }
+        .stat-value{
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        .stat-label{
+            color: var(--text-muted);
+            font-size: .9rem;
+        }
+        .stat-icon{
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background: rgba(59,130,246,.12);
+            color: var(--color-primary);
+            flex-shrink: 0;
+        }
+
+        .toast{
+            position: fixed;
+            bottom: 1.25rem;
+            z-index: 250;
+            width: min(420px, calc(100% - 2rem));
+            padding: 1rem 1rem;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-elevation);
+            display:flex;
+            align-items:flex-start;
+            gap: .75rem;
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events:none;
+            transition: all var(--transition-fast);
+        }
+        html[dir="ltr"] .toast{ left: 1rem; }
+        html[dir="rtl"] .toast{ right: 1rem; }
+        .toast.show{ opacity:1; transform:translateY(0); pointer-events:all; }
+        .toast .t-ic{
+            width: 34px; height: 34px; border-radius: 12px;
+            display:flex; align-items:center; justify-content:center;
+            flex-shrink:0;
+        }
+        .toast.success .t-ic{ background: rgba(37,211,102,.12); color:#25D366; }
+        .toast.error .t-ic{ background: rgba(239,68,68,.12); color:#EF4444; }
+        .toast .t-title{ font-weight: 700; margin-bottom: .15rem; }
+        .toast .t-msg{ color: var(--text-muted); font-size: .93rem; }
+        .toast .t-close{ margin-inline-start:auto; opacity:.75; }
+        .toast .t-close:hover{ opacity:1; }
+
+        .backtop{
+            position: fixed;
+            bottom: 6.5rem;
+            z-index: 90;
+            width: 44px; height: 44px;
+            border-radius: 999px;
+            display:flex; align-items:center; justify-content:center;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,.15);
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events:none;
+            transition: all var(--transition-fast);
+        }
+        html[dir="ltr"] .backtop{ right: 2rem; }
+        html[dir="rtl"] .backtop{ left: 2rem; }
+        .backtop.show{ opacity:1; transform:translateY(0); pointer-events:all; }
+
+        .btn .spinner{
+            width: 18px; height: 18px;
+            border-radius: 999px;
+            border: 2px solid rgba(255,255,255,.35);
+            border-top-color: rgba(255,255,255,1);
+            animation: spin .9s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="brand">
+                <img src="https://i.postimg.cc/m2Hb07kh/Axionix-4-removebg-preview.png" alt="Axionix Logo" class="brand-logo" onerror="this.style.display='none'">
+                <div class="brand-text">
+                    <span class="brand-name">Axionix</span>
+                    <span class="brand-sub">Technologies</span>
+                </div>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link" data-i18n="nav_home">Home</a>
+                <a href="#services" class="nav-link" data-i18n="nav_services">Services</a>
+                <a href="#work" class="nav-link" data-i18n="nav_work">Work</a>
+                <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
+                <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
+                
+                <div class="nav-actions">
+                    <button class="lang-toggle" id="langToggle" onclick="toggleLanguage()">AR</button>
+                    <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Theme">
+                        <!-- Moon Icon (Dark Mode Default Visible) -->
+                        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                        <!-- Sun Icon -->
+                        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    </button>
+                    <a href="#contact" class="btn btn-primary" data-i18n="nav_cta">Start a Project</a>
+                </div>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="container hero-content">
+            <h1 class="hero-title reveal" data-i18n="hero_title">Engineering Intelligent Digital Systems for <span class="handwritten-gradient">Modern Businesses.</span></h1>
+            <p class="hero-subtitle reveal" style="transition-delay: 0.1s;" data-i18n="hero_subtitle">We build scalable websites, dashboards, and custom web applications that help companies grow.</p>
+            
+            <div class="hero-actions reveal" style="transition-delay: 0.2s;">
+                <a href="#contact" class="btn btn-primary">
+                    <span data-i18n="hero_cta_primary">Start a Project</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+                <a href="#work" class="btn btn-secondary" data-i18n="hero_cta_secondary">View Our Work</a>
+            </div>
+
+            <div class="trust-badges reveal" style="transition-delay: 0.3s;">
+                <div class="trust-badge">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    <span data-i18n="trust_1">Fast Delivery</span>
+                </div>
+                <div class="trust-badge">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <span data-i18n="trust_2">Secure & Scalable</span>
+                </div>
+                <div class="trust-badge">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"></path><path d="M10 2c1 .5 2 2 2 5"></path></svg>
+                    <span data-i18n="trust_3">Clean UX</span>
+                </div>
+            
+            <div class="hero-stats reveal" style="transition-delay: 0.4s;">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div>
+                            <div class="stat-value" data-i18n="stat_1_value">24h</div>
+                            <div class="stat-label" data-i18n="stat_1_label">Typical response time</div>
+                        </div>
+                        <div class="stat-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div>
+                            <div class="stat-value" data-i18n="stat_2_value">99.9%</div>
+                            <div class="stat-label" data-i18n="stat_2_label">Uptime-ready architecture</div>
+                        </div>
+                        <div class="stat-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 17.58A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 4 16.25"></path><path d="M8 16h8"></path><path d="M8 20h8"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div>
+                            <div class="stat-value" data-i18n="stat_3_value">EN • AR</div>
+                            <div class="stat-label" data-i18n="stat_3_label">Bilingual, RTL perfect</div>
+                        </div>
+                        <div class="stat-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h6"></path><path d="M4 5h6"></path><path d="M10 5v14"></path><path d="M14 7h6"></path><path d="M14 17h6"></path><path d="M17 7v10"></path></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+</div>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="container">
+            <h2 class="section-title reveal"><span class="text-gradient" data-i18n="services_title">Our Services</span></h2>
+            <p class="section-subtitle reveal" data-i18n="services_subtitle">Comprehensive digital solutions tailored for enterprise requirements.</p>
+
+            <div class="services-grid">
+                <!-- Card 1 -->
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    </div>
+                    <h3 class="service-title" data-i18n="srv_1_title">Custom Business Websites</h3>
+                    <p class="service-desc" data-i18n="srv_1_desc">High-performance websites designed to elevate your brand and drive conversions.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="service-card reveal" style="transition-delay: 0.1s;">
+                    <div class="service-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    </div>
+                    <h3 class="service-title" data-i18n="srv_2_title">Booking & Reservation Systems</h3>
+                    <p class="service-desc" data-i18n="srv_2_desc">Seamless scheduling solutions tailored for service-based businesses.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="service-card reveal" style="transition-delay: 0.2s;">
+                    <div class="service-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                    </div>
+                    <h3 class="service-title" data-i18n="srv_3_title">Admin Dashboards</h3>
+                    <p class="service-desc" data-i18n="srv_3_desc">Powerful, intuitive interfaces to manage your business operations and data.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="service-card reveal" style="transition-delay: 0.3s;">
+                    <div class="service-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    </div>
+                    <h3 class="service-title" data-i18n="srv_4_title">Custom Web Applications</h3>
+                    <p class="service-desc" data-i18n="srv_4_desc">Tailor-made software solutions built specifically for your unique complex workflows.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Work Section -->
+    <section class="section" id="work">
+        <div class="container">
+            <h2 class="section-title reveal"><span class="text-gradient" data-i18n="work_title">Featured Work</span></h2>
+            
+            <div class="work-container mt-12">
+                <div class="work-visual reveal">
+                    <div class="work-visual-inner">
+                        <div class="mockup-header">
+                            <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+                        </div>
+                        <div style="padding: 2rem; display:flex; flex-direction:column; gap:1rem; height:100%;">
+                            <div style="height: 20px; width: 40%; background: var(--bg-surface-hover); border-radius:4px;"></div>
+                            <div style="display:flex; gap:1rem; height: 100%;">
+                                <div style="flex:1; background: var(--bg-surface-hover); border-radius:8px;"></div>
+                                <div style="flex:2; background: var(--bg-surface-hover); border-radius:8px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="work-content reveal" style="transition-delay: 0.2s;">
+                    <span class="work-label" data-i18n="work_label">Case Study</span>
+                    <h3 class="section-title" style="font-size: 2rem;" data-i18n="work_case_title">Education Center Booking + Dashboard Demo</h3>
+                    <p class="service-desc" data-i18n="work_case_desc">A complete ecosystem for educational institutes to manage students, schedules, and operations efficiently.</p>
+                    
+                    <div class="work-highlights">
+                        <div class="highlight-item">
+                            <svg class="highlight-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span data-i18n="work_hl_1">Smart Booking Form</span>
+                        </div>
+                        <div class="highlight-item">
+                            <svg class="highlight-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span data-i18n="work_hl_2">WhatsApp Integration</span>
+                        </div>
+                        <div class="highlight-item">
+                            <svg class="highlight-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span data-i18n="work_hl_3">Admin Management Dashboard</span>
+                        </div>
+                        <div class="highlight-item">
+                            <svg class="highlight-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span data-i18n="work_hl_4">Bilingual UI (EN/AR)</span>
+                        </div>
+                    </div>
+
+                    <a href="#" class="btn btn-secondary">
+                        <span data-i18n="work_btn">View Demo</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-header reveal">
+                    <h2 class="section-title"><span class="text-gradient" data-i18n="about_title">About Axionix</span></h2>
+                </div>
+                <div class="about-content reveal" style="transition-delay: 0.1s;">
+                    <div class="about-text">
+                        <p data-i18n="about_desc">Axionix Technologies is an international software house dedicated to crafting premium digital solutions. We combine elegant design with robust engineering to deliver systems that scale and perform reliably.</p>
+                    </div>
+                    
+                    <div class="values-grid mt-8">
+                        <div class="value-item">
+                            <h4 data-i18n="val_1_title">Clear Process</h4>
+                            <p data-i18n="val_1_desc">Transparent milestones from discovery to launch.</p>
+                        </div>
+                        <div class="value-item">
+                            <h4 data-i18n="val_2_title">Reliable Delivery</h4>
+                            <p data-i18n="val_2_desc">On-time deployment without compromising quality.</p>
+                        </div>
+                        <div class="value-item">
+                            <h4 data-i18n="val_3_title">Long-term Support</h4>
+                            <p data-i18n="val_3_desc">Ongoing maintenance to ensure optimal performance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="contact-wrapper reveal">
+                <div class="contact-info">
+                    <div>
+                        <h2 class="section-title" data-i18n="contact_title">Start Your Project</h2>
+                        <p class="service-desc" data-i18n="contact_subtitle">Ready to transform your digital presence? Let's talk about your next big idea.</p>
+                    </div>
+
+                    <div class="contact-methods">
+                        <div class="method-item">
+                            <div class="method-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            </div>
+                            <div class="method-text">
+                                <h5 data-i18n="contact_email_lbl">Email Us</h5>
+                                <p>info@axionix.tech</p>
+                            </div>
+                        </div>
+                        <div class="method-item">
+                            <div class="method-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            </div>
+                            <div class="method-text">
+                                <h5 data-i18n="contact_wa_lbl">WhatsApp</h5>
+                                <p dir="ltr">+20 127 992 9897</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name" data-i18n="form_name">Full Name</label>
+                        <input type="text" id="name" class="form-control" required data-i18n-placeholder="form_name_ph" placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email" data-i18n="form_email">Email Address</label>
+                        <input type="email" id="email" class="form-control" required data-i18n-placeholder="form_email_ph" placeholder="john@company.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="type" data-i18n="form_type">Project Type</label>
+                        <select id="type" class="form-control" required>
+                            <option value="" disabled selected data-i18n="opt_select">Select a type...</option>
+                            <option value="web" data-i18n="opt_web">Custom Website</option>
+                            <option value="dash" data-i18n="opt_dash">Admin Dashboard</option>
+                            <option value="book" data-i18n="opt_book">Booking System</option>
+                            <option value="app" data-i18n="opt_app">Web Application</option>
+                            <option value="other" data-i18n="opt_other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" data-i18n="form_msg">Project Details</label>
+                        <textarea id="message" class="form-control" required data-i18n-placeholder="form_msg_ph" placeholder="Tell us about your requirements..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <span data-i18n="form_submit">Send Message</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="brand">
+                        <img src="https://i.postimg.cc/m2Hb07kh/Axionix-4-removebg-preview.png" alt="Axionix Logo" class="brand-logo" onerror="this.style.display='none'">
+                        <span class="brand-name">Axionix</span>
+                    </div>
+                    <span class="brand-sub" data-i18n="footer_desc">International Software House building scalable digital systems.</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#services" class="nav-link" data-i18n="nav_services">Services</a>
+                    <a href="#work" class="nav-link" data-i18n="nav_work">Work</a>
+                    <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span data-i18n="footer_rights">© 2026 Axionix Technologies. All rights reserved.</span>
+                <span>Egypt • International</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/201279929897" target="_blank" class="wa-float" aria-label="WhatsApp">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.553 4.116 1.523 5.86L.352 23.64l5.968-1.127C8.01 23.477 9.94 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.996c-1.802 0-3.535-.468-5.074-1.353l-.364-.21-3.772.713.725-3.645-.23-.377C2.427 15.65 1.996 13.882 1.996 12 1.996 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10.004z"/></svg>
+    </a>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <h3 class="modal-title" data-i18n="modal_title">Message Sent!</h3>
+            <p class="modal-desc" data-i18n="modal_desc">Thank you for reaching out. We will get back to you within 24 hours.</p>
+            <button class="btn btn-primary" onclick="closeModal()" style="width: 100%;" data-i18n="modal_close">Close</button>
+        </div>
+    </div>
+
+
+    <!-- Back to top -->
+    <button class="backtop" id="backTopBtn" aria-label="Back to top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <div class="t-ic" id="toastIcon" aria-hidden="true"></div>
+        <div>
+            <div class="t-title" id="toastTitle">Notice</div>
+            <div class="t-msg" id="toastMsg">Message</div>
+        </div>
+        <button class="icon-btn t-close" id="toastClose" aria-label="Close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+    </div>
+
+
+    <!-- Application Logic -->
+    <script>
+        // --- Translations Object ---
+        // قمنا بتعديل النص ليحتوي على كلاس الخط اليدوي
+        const translations = {
+            en: {
+                nav_home: "Home",
+                nav_services: "Services",
+                nav_work: "Work",
+                nav_about: "About",
+                nav_contact: "Contact",
+                nav_cta: "Start a Project",
+                hero_title: 'Engineering Intelligent Digital Systems for <span class="handwritten-gradient">Modern Businesses.</span>',
+                hero_subtitle: "We build scalable websites, dashboards, and custom web applications that help companies grow.",
+                hero_cta_primary: "Start a Project",
+                hero_cta_secondary: "View Our Work",
+                trust_1: "Fast Delivery",
+                trust_2: "Secure & Scalable",
+                trust_3: "Clean UX",
+                services_title: "Our Services",
+                services_subtitle: "Comprehensive digital solutions tailored for enterprise requirements.",
+                srv_1_title: "Custom Business Websites",
+                srv_1_desc: "High-performance websites designed to elevate your brand and drive conversions.",
+                srv_2_title: "Booking & Reservation Systems",
+                srv_2_desc: "Seamless scheduling solutions tailored for service-based businesses.",
+                srv_3_title: "Admin Dashboards",
+                srv_3_desc: "Powerful, intuitive interfaces to manage your business operations and data.",
+                srv_4_title: "Custom Web Applications",
+                srv_4_desc: "Tailor-made software solutions built specifically for your unique complex workflows.",
+                work_title: "Featured Work",
+                work_label: "Case Study",
+                work_case_title: "Education Center Booking + Dashboard Demo",
+                work_case_desc: "A complete ecosystem for educational institutes to manage students, schedules, and operations efficiently.",
+                work_hl_1: "Smart Booking Form",
+                work_hl_2: "WhatsApp Integration",
+                work_hl_3: "Admin Management Dashboard",
+                work_hl_4: "Bilingual UI (EN/AR)",
+                work_btn: "View Demo",
+                about_title: "About Axionix",
+                about_desc: "Axionix Technologies is an international software house dedicated to crafting premium digital solutions. We combine elegant design with robust engineering to deliver systems that scale and perform reliably.",
+                val_1_title: "Clear Process",
+                val_1_desc: "Transparent milestones from discovery to launch.",
+                val_2_title: "Reliable Delivery",
+                val_2_desc: "On-time deployment without compromising quality.",
+                val_3_title: "Long-term Support",
+                val_3_desc: "Ongoing maintenance to ensure optimal performance.",
+                contact_title: "Start Your Project",
+                contact_subtitle: "Ready to transform your digital presence? Let's talk about your next big idea.",
+                contact_email_lbl: "Email Us",
+                contact_wa_lbl: "WhatsApp",
+                form_name: "Full Name",
+                form_name_ph: "John Doe",
+                form_email: "Email Address",
+                form_email_ph: "john@company.com",
+                form_type: "Project Type",
+                opt_select: "Select a type...",
+                opt_web: "Custom Website",
+                opt_dash: "Admin Dashboard",
+                opt_book: "Booking System",
+                opt_app: "Web Application",
+                opt_other: "Other",
+                form_msg: "Project Details",
+                form_msg_ph: "Tell us about your requirements...",
+                form_submit: "Send Message",
+                footer_desc: "International Software House building scalable digital systems.",
+                footer_rights: "© 2026 Axionix Technologies. All rights reserved.",
+                modal_title: "Message Sent!",
+                modal_desc: "Thank you for reaching out. We will get back to you within 24 hours.",
+                modal_close: "Close",
+                form_sending: "Sending...",
+                toast_error_title: "Couldn’t send",
+                toast_error_msg: "Please check the Apps Script deployment permissions and try again.",
+                toast_ok_title: "Sent",
+                toast_ok_msg: "We received your message successfully.",
+                stat_1_value: "24h",
+                stat_1_label: "Typical response time",
+                stat_2_value: "99.9%",
+                stat_2_label: "Uptime-ready architecture",
+                stat_3_value: "EN • AR",
+                stat_3_label: "Bilingual, RTL perfect",
+            },
+            ar: {
+                nav_home: "الرئيسية",
+                nav_services: "خدماتنا",
+                nav_work: "أعمالنا",
+                nav_about: "من نحن",
+                nav_contact: "اتصل بنا",
+                nav_cta: "ابدأ مشروعك",
+                hero_title: 'هندسة أنظمة رقمية ذكية <span class="handwritten-gradient">للشركات الحديثة.</span>',
+                hero_subtitle: "نبني مواقع إلكترونية، لوحات تحكم، وتطبيقات ويب مخصصة قابلة للتوسع تساعد الشركات على النمو.",
+                hero_cta_primary: "ابدأ مشروعك",
+                hero_cta_secondary: "شاهد أعمالنا",
+                trust_1: "تسليم سريع",
+                trust_2: "آمن وقابل للتوسع",
+                trust_3: "واجهة مستخدم نظيفة",
+                services_title: "خدماتنا",
+                services_subtitle: "حلول رقمية شاملة مصممة خصيصاً لتلبية متطلبات الشركات.",
+                srv_1_title: "مواقع أعمال مخصصة",
+                srv_1_desc: "مواقع عالية الأداء مصممة لتعزيز علامتك التجارية وزيادة التحويلات.",
+                srv_2_title: "أنظمة الحجز والمواعيد",
+                srv_2_desc: "حلول جدولة سلسة ومخصصة للشركات القائمة على الخدمات.",
+                srv_3_title: "لوحات تحكم الإدارة",
+                srv_3_desc: "واجهات قوية وبديهية لإدارة عمليات عملك وبياناتك بسهولة.",
+                srv_4_title: "تطبيقات ويب مخصصة",
+                srv_4_desc: "حلول برمجية مصممة خصيصًا لتلبية سير العمل المعقد والفريد لشركتك.",
+                work_title: "أعمالنا المميزة",
+                work_label: "دراسة حالة",
+                work_case_title: "نظام حجز مركز تعليمي + لوحة تحكم",
+                work_case_desc: "نظام متكامل للمعاهد التعليمية لإدارة الطلاب، الجداول، والعمليات بكفاءة.",
+                work_hl_1: "نموذج حجز ذكي",
+                work_hl_2: "ربط مع نظام واتساب",
+                work_hl_3: "لوحة تحكم لإدارة النظام",
+                work_hl_4: "واجهة ثنائية اللغة (إنجليزي/عربي)",
+                work_btn: "مشاهدة العرض التجريبي",
+                about_title: "عن أكسيونكس",
+                about_desc: "أكسيونكس تكنولوجيز هي شركة برمجيات عالمية متخصصة في ابتكار حلول رقمية متميزة. نجمع بين التصميم الأنيق والهندسة القوية لتقديم أنظمة تتوسع وتعمل بموثوقية عالية.",
+                val_1_title: "عملية واضحة",
+                val_1_desc: "مراحل شفافة من مرحلة الاستكشاف وحتى الإطلاق.",
+                val_2_title: "تسليم موثوق",
+                val_2_desc: "النشر في الوقت المحدد دون المساومة على الجودة.",
+                val_3_title: "دعم مستمر",
+                val_3_desc: "صيانة دورية لضمان الأداء الأمثل.",
+                contact_title: "ابدأ مشروعك",
+                contact_subtitle: "هل أنت مستعد لتحويل تواجدك الرقمي؟ دعنا نتحدث عن فكرتك الكبيرة القادمة.",
+                contact_email_lbl: "راسلنا",
+                contact_wa_lbl: "واتساب",
+                form_name: "الاسم الكامل",
+                form_name_ph: "أحمد محمد",
+                form_email: "البريد الإلكتروني",
+                form_email_ph: "ahmed@company.com",
+                form_type: "نوع المشروع",
+                opt_select: "اختر نوع المشروع...",
+                opt_web: "موقع إلكتروني مخصص",
+                opt_dash: "لوحة تحكم إدارة",
+                opt_book: "نظام حجز ومواعيد",
+                opt_app: "تطبيق ويب",
+                opt_other: "أخرى",
+                form_msg: "تفاصيل المشروع",
+                form_msg_ph: "أخبرنا عن متطلباتك بالتفصيل...",
+                form_submit: "إرسال الرسالة",
+                footer_desc: "شركة برمجيات دولية تبني أنظمة رقمية قابلة للتوسع.",
+                footer_rights: "© 2026 أكسيونكس تكنولوجيز. جميع الحقوق محفوظة.",
+                modal_title: "تم إرسال الرسالة!",
+                modal_desc: "شكراً لتواصلك معنا. سنقوم بالرد عليك خلال 24 ساعة.",
+                modal_close: "إغلاق",
+                form_sending: "جاري الإرسال...",
+                toast_error_title: "فشل الإرسال",
+                toast_error_msg: "تأكد من إعدادات نشر Google Apps Script (Web App) والصلاحيات ثم جرّب مرة أخرى.",
+                toast_ok_title: "تم الإرسال",
+                toast_ok_msg: "وصلتنا رسالتك بنجاح.",
+                stat_1_value: "24 ساعة",
+                stat_1_label: "متوسط وقت الرد",
+                stat_2_value: "99.9%",
+                stat_2_label: "بنية جاهزة للاستقرار",
+                stat_3_value: "EN • AR",
+                stat_3_label: "ثنائي اللغة و RTL مضبوط",
+            }
+        };
+
+        // --- Core State ---
+        let currentLang = localStorage.getItem('lang') || 'en';
+        let currentTheme = localStorage.getItem('theme') || 'dark';
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            applyTheme(currentTheme);
+            applyLanguage(currentLang);
+            initScrollReveal();
+        });
+
+        // --- Theme Logic ---
+        function toggleTheme() {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            applyTheme(currentTheme);
+        }
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            
+            const sunIcon = document.querySelector('.sun-icon');
+            const moonIcon = document.querySelector('.moon-icon');
+            
+            if (theme === 'dark') {
+                sunIcon.style.display = 'block';
+                moonIcon.style.display = 'none';
+            } else {
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'block';
+            }
+        }
+
+        // --- Language Logic ---
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            applyLanguage(currentLang);
+        }
+
+        function applyLanguage(lang) {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            localStorage.setItem('lang', lang);
+            
+            // Update Toggle Button Text
+            const langBtn = document.getElementById('langToggle');
+            langBtn.textContent = lang === 'en' ? 'AR' : 'EN';
+
+            // Translate Text Content
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    // تم تغيير textContent إلى innerHTML لكي يتم قراءة التاج span بشكل صحيح
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Translate Placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[lang][key]) {
+                    el.setAttribute('placeholder', translations[lang][key]);
+                }
+            });
+        }
+
+        // --- Scroll Reveal Logic ---
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: Unobserve after revealing
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            reveals.forEach(reveal => observer.observe(reveal));
+        }
+
+        // --- Mobile Menu Logic ---
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenuBtn.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenuBtn.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // --- Form Submission Logic ---
+        const contactForm = document.getElementById('contactForm');
+        const successModal = document.getElementById('successModal');
+
+        // --- Toast Helper ---
+        const toast = document.getElementById('toast');
+        const toastIcon = document.getElementById('toastIcon');
+        const toastTitle = document.getElementById('toastTitle');
+        const toastMsg = document.getElementById('toastMsg');
+        const toastClose = document.getElementById('toastClose');
+        let toastTimer = null;
+
+        function showToast(type, title, msg){
+            toast.classList.remove('success', 'error');
+            toast.classList.add(type);
+            toastTitle.textContent = title;
+            toastMsg.textContent = msg;
+
+            toastIcon.innerHTML = type === 'success'
+                ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+                : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+
+            toast.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+        }
+
+        toastClose.addEventListener('click', () => toast.classList.remove('show'));
+
+
+        // ✅ Google Apps Script Web App URL (your endpoint)
+        const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwyJ7A07jsLNDFlaIhAVThViITVNYMxPI0kP_wTZTTEvddDJCKk9KTYhKF8eWbd_mv5/exec";
+
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const submitBtnLabel = submitBtn.querySelector('[data-i18n="form_submit"]') || submitBtn;
+
+        function setSubmitting(isSubmitting) {
+            submitBtn.disabled = isSubmitting;
+            submitBtn.style.opacity = isSubmitting ? '0.7' : '1';
+            submitBtn.style.cursor = isSubmitting ? 'not-allowed' : 'pointer';
+
+            if (isSubmitting) {
+                submitBtn.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>${translations[currentLang]?.form_sending || (currentLang==='ar' ? 'جاري الإرسال...' : 'Sending...')}</span>`;
+            } else {
+                submitBtn.innerHTML = `<span data-i18n="form_submit">${translations[currentLang]?.form_submit || (currentLang==='ar' ? 'إرسال الرسالة' : 'Send Message')}</span>`;
+            }
+        }
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Collect values
+            const payload = {
+                name: document.getElementById('name').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                type: document.getElementById('type').value,
+                message: document.getElementById('message').value.trim(),
+                lang: currentLang,
+                theme: currentTheme,
+                page: location.href,
+                submittedAt: new Date().toISOString()
+            };
+
+            // Basic validation (HTML required already covers this)
+            if (!payload.name || !payload.email || !payload.type || !payload.message) return;
+
+            try {
+                setSubmitting(true);
+
+                // Send as x-www-form-urlencoded (most compatible with Apps Script: e.parameter)
+                const body = new URLSearchParams(payload);
+
+                const res = await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+                    method: "POST",
+                    mode: "cors",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+                    },
+                    body
+                });
+
+                // Apps Script may return text/html or application/json – handle both
+                const text = await res.text();
+                if (!res.ok) throw new Error(text || "Request failed");
+
+                // Show Success Modal
+                successModal.classList.add('active');
+                showToast('success', translations[currentLang].toast_ok_title, translations[currentLang].toast_ok_msg);
+                contactForm.reset();
+            } catch (err) {
+                console.error(err);
+                showToast('error', translations[currentLang].toast_error_title, translations[currentLang].toast_error_msg);
+} finally {
+                setSubmitting(false);
+            }
+        });
+
+        function closeModal() {
+            successModal.classList.remove('active');
+        }
+
+        // Close modal on outside click
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                closeModal();
+            }
+        });
+
+// Sticky Navbar + Back to Top + Active Section
+        const navbar = document.querySelector('.navbar');
+        const backTopBtn = document.getElementById('backTopBtn');
+
+        function handleScrollUI(){
+            navbar.classList.toggle('scrolled', window.scrollY > 40);
+            backTopBtn.classList.toggle('show', window.scrollY > 700);
+        }
+        window.addEventListener('scroll', handleScrollUI, { passive: true });
+        handleScrollUI();
+
+        backTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Active nav link by section visibility
+        const sectionIds = ['home','services','work','about','contact'];
+        const navAnchors = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
+        const navById = new Map(navAnchors.map(a => [a.getAttribute('href').slice(1), a]));
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                navAnchors.forEach(a => a.classList.remove('active'));
+                const a = navById.get(entry.target.id);
+                if (a) a.classList.add('active');
+            });
+        }, { threshold: 0.45 });
+
+        sectionIds.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) sectionObserver.observe(el);
+        });
+</script>
+</body>
+</html>
